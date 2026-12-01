@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'BIZ UDPGothic', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  *:focus,
+  *:focus-visible,
+  input:focus,
+  textarea:focus,
+  button:focus,
+  select:focus {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Morisawa UD Shin Go NT typographic hierarchy matching Nintendo Switch 2 UI */
+.font-ud-thin {
+  font-family: var(--font-display);
+  font-weight: 200;
+}
+
+.font-ud-light {
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+.font-ud-regular {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-ud-medium {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.font-ud-semibold {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.font-ud-bold {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ns2-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-ns2-fade {
+  animation: ns2-fade-in 165ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eshop-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes eshop-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-eshop-next {
+  animation: eshop-slide-next 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-eshop-prev {
+  animation: eshop-slide-prev 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eshop-video-zoom-in {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.45);
+    filter: blur(18px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-eshop-video-zoom {
+  animation: eshop-video-zoom-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes news-ken-burns {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.4%, -1.0%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-news-ken-burns {
+  animation: news-ken-burns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes sleep-ken-burns-a {
+  0% {
+    transform: scale(1.04) translate3d(-1.2%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(1.6%, 1.1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes sleep-ken-burns-b {
+  0% {
+    transform: scale(1.06) translate3d(1.4%, -1.0%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-1.5%, 1.2%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(1.4%, -1.0%, 0);
+  }
+}
+
+.animate-sleep-ken-burns-a {
+  animation: sleep-ken-burns-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sleep-ken-burns-b {
+  animation: sleep-ken-burns-b 16s ease-in-out infinite;
+  will-change: transform;
+}
+
